@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Background Shadow -->
+    <path
+        android:fillColor="#1A000000"
+        android:pathData="M 32,27 L 76,27 C 80,27 82,29 82,33 L 82,77 C 82,81 80,83 76,83 L 32,83 C 28,83 26,81 26,77 L 26,33 C 26,29 28,27 32,27 Z" />
+
+    <!-- Clapperboard Main Body -->
+    <path
+        android:fillColor="#FF2B2B3D"
+        android:pathData="M 30,38 L 78,38 L 78,78 C 78,81 76,83 73,83 L 35,83 C 32,83 30,81 30,78 Z" />
+
+    <!-- Clapperboard Top Bar -->
+    <path
+        android:fillColor="#FF181824"
+        android:pathData="M 30,28 C 30,25 32,23 35,23 L 73,23 C 76,23 78,25 78,28 L 78,36 L 30,36 Z" />
+
+    <!-- Clapperboard Stripes -->
+    <path
+        android:fillColor="#FFFFCC00"
+        android:pathData="M 36,23 L 42,23 L 34,36 L 30,36 Z M 48,23 L 54,23 L 44,36 L 38,36 Z M 60,23 L 66,23 L 56,36 L 50,36 Z M 72,23 L 78,23 L 68,36 L 62,36 Z" />
+
+    <!-- Glowing Action Triangle (Play button) -->
+    <path
+        android:fillColor="#FF00FFCC"
+        android:pathData="M 47,48 L 47,68 L 65,58 Z" />
+
+    <!-- Magic AI Stars -->
+    <path
+        android:fillColor="#FFFF0055"
+        android:pathData="M 36,50 L 37.5,53 L 40.5,53.5 L 38.2,55.5 L 39,58.5 L 36,57 L 33,58.5 L 33.8,55.5 L 31.5,53.5 L 34.5,53 Z" />
+        
+    <path
+        android:fillColor="#FFFF0055"
+        android:pathData="M 72,62 L 73,64 L 75,64.3 L 73.5,65.7 L 74,67.7 L 72,66.7 L 70,67.7 L 70.5,65.7 L 69,64.3 L 71,64 Z" />
+</vector>

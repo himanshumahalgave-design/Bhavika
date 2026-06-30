@@ -1,0 +1,8 @@
+{
+  "name": "Remix: ViralClip AI",
+  "description": "An advanced AI video editor application that automatically transcribes and slices long videos or YouTube links into viral 9:16 short clips with synced animated captions, style templates, and multi-language translations powered by Google Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

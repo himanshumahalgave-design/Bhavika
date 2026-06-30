@@ -1,0 +1,18 @@
+# Server Build & Run Environment
+FROM node:20-alpine
+
+# Install FFmpeg for video processing and cropping
+RUN apk update && apk add --no-cache ffmpeg
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+RUN npx prisma generate
+RUN npm run build
+
+EXPOSE 5000
+
+CMD ["npm", "start"]

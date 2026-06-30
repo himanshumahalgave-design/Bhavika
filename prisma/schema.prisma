@@ -1,0 +1,85 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               String           @id @default(uuid())
+  email            String           @unique
+  passwordHash     String
+  name             String
+  subscriptionTier SubscriptionTier @default(FREE)
+  creditsRemaining Int              @default(30)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  videos           Video[]
+
+  @@map("users")
+}
+
+enum SubscriptionTier {
+  FREE
+  CREATOR_PRO
+  STUDIO_MAX
+}
+
+model Video {
+  id              String      @id @default(uuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title           String
+  sourceUrl       String
+  videoType       VideoType   @default(UPLOAD)
+  durationSeconds Int         @default(0)
+  status          VideoStatus @default(QUEUED)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  clips           Clip[]
+
+  @@map("videos")
+}
+
+enum VideoType {
+  UPLOAD
+  YOUTUBE
+}
+
+enum VideoStatus {
+  QUEUED
+  TRANSCRIBING
+  ANALYZING_AI
+  CLIPPING
+  COMPLETED
+  FAILED
+}
+
+model Clip {
+  id               String        @id @default(uuid())
+  videoId          String
+  video            Video         @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  title            String
+  description      String
+  hashtags         String
+  startTimeSeconds Int
+  endTimeSeconds   Int
+  viralityScore    Int
+  viralityReason   String
+  subtitlesJson    String        // Store word-level JSON subtitling array
+  subtitleStyle    SubtitleStyle @default(HORMOZI)
+  language         String        @default("English")
+  downloadUrl      String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@map("clips")
+}
+
+enum SubtitleStyle {
+  HORMOZI
+  MRBEAST
+  MINIMAL
+}
